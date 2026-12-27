@@ -1,0 +1,28 @@
+{
+  "id": "infisical",
+  "version": "1.0.0",
+  "name": "Infisical CLI",
+  "description": "Installs a pinned Infisical CLI from Infisical's signed apt repository and prepares its login directories.",
+  "documentationURL": "https://github.com/borahdev/devcontainer-features/tree/main/src/infisical",
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "0.46.4"
+      ],
+      "default": "0.46.4",
+      "description": "Infisical CLI version."
+    }
+  },
+  "containerEnv": {
+    "INFISICAL_DISABLE_UPDATE_CHECK": "true",
+    "GODEBUG": "netedns0=0"
+  },
+  "mounts": [
+    {
+      "source": "infisical-${devcontainerId}",
+      "target": "/var/lib/infisical",
+      "type": "volume"
+    }
+  ]
+}
