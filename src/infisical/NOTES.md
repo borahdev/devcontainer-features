@@ -34,7 +34,7 @@ Secrets are passed to that one command only. Do not export them from `.envrc` or
 ## Why
 
 - **Pinned by default**: the feature checks the checksum of the apt signing key and refuses any other key, so the install cannot silently switch to a different repository key.
-- **Login directories created at build time**: they belong to the remote user with mode `0700`, and an empty volume inherits that.
+- **Login directories created at build time**: they are writable by any user (sticky, like `/tmp`), because the remote user's UID can change after the build. The CLI writes its files as `0600`.
 - **Update check off**: `INFISICAL_DISABLE_UPDATE_CHECK=true` keeps the CLI from phoning home on every run.
 
 ## Quirks

@@ -16,7 +16,9 @@ apt-get update && apt-get install -y --no-install-recommends "infisical=$VERSION
 rm -rf /var/lib/apt/lists/*
 
 # Keep login state in the feature's volume, linked from where the CLI looks for it.
-install -d -m 0700 -o "$_REMOTE_USER" /var/lib/infisical /var/lib/infisical/config /var/lib/infisical/keyring
+# The user's UID can be remapped after build, which would orphan an owner set here, so the
+# directories are open (sticky, like /tmp); the CLI writes its files as 0600.
+install -d -m 1777 /var/lib/infisical /var/lib/infisical/config /var/lib/infisical/keyring
 ln -sfn /var/lib/infisical/config "$_REMOTE_USER_HOME/.infisical"
 ln -sfn /var/lib/infisical/keyring "$_REMOTE_USER_HOME/infisical-keyring"
 

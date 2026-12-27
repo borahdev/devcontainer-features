@@ -1,6 +1,6 @@
 {
   "id": "infisical",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Infisical CLI",
   "description": "Installs a pinned Infisical CLI from Infisical's signed apt repository and prepares its login directories.",
   "documentationURL": "https://github.com/borahdev/devcontainer-features/tree/main/src/infisical",
